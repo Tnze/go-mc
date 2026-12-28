@@ -41,7 +41,8 @@ func (s StringParser) Parse(cmd string) (left string, value ParsedData, err erro
 				} else if v == '\\' {
 					isEscaping = true
 				} else if v == '"' {
-					return cmd[:i], sb.String(), nil
+					// i is relative to cmd[1:]. Skip both quotes.
+					return cmd[i+2:], sb.String(), nil
 				} else {
 					sb.WriteRune(v)
 				}
