@@ -31,3 +31,20 @@ func TestRoot_Run(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestStringParserQuotablePhrase(t *testing.T) {
+	for _, tt := range []struct {
+		cmd, want, left string
+	}{
+		{`"word"`, "word", ""},
+		{`"two words" next`, "two words", " next"},
+		{`"" next`, "", " next"},
+		{`"a\"界" next`, `a"界`, " next"},
+		{"word next", "word", " next"},
+	} {
+		left, value, err := StringParser(1).Parse(tt.cmd)
+		if err != nil || value != tt.want || left != tt.left {
+			t.Errorf("Parse(%q) = (%q, %q, %v), want (%q, %q, nil)", tt.cmd, left, value, err, tt.left, tt.want)
+		}
+	}
+}
